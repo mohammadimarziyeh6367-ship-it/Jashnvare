@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="بازی تعاملی الگوهای هندسی و سودوکو برای دانش‌آموزان پایه اول دبستان">
+  <title>ماجراجوی کوچک ریاضی | الگو و سودوکو</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- صفحه آغازین -->
+  <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
+
+    <div class="intro-card">
+
+      <div class="intro-emblem" aria-hidden="true">✦</div>
+
+      <p class="intro-kicker">ماجراجویی آموزشی ریاضی • پایهٔ اول</p>
+
+      <h1 id="introTitle">ماجراجوی کوچک ریاضی</h1>
+
+      <p class="intro-lead">
+        سه چالش دوست‌داشتنی در انتظار توست؛
+        شکل‌ها را کامل کن و راز سودوکو را کشف کن.
+      </p>
+
+      <label for="introName">نام قهرمان کوچک</label>
+
+      <input
+        id="introName"
+        maxlength="24"
+        autocomplete="off"
+        placeholder="نامت را اینجا بنویس"
+      >
+
+      <div class="intro-steps">
+        <span>🔺 الگوی شکل‌ها</span>
+        <span>🔢 سودوکوی ۱ تا ۵</span>
+        <span>🧩 سودوکوی ۱ تا ۹</span>
+      </div>
+
+      <button
+        id="startGameButton"
+        class="button button-check intro-start"
+        type="button"
+      >
+        شروع ماجراجویی
+      </button>
+
+      <small>
+        با دقت، تمرین و کمی فکر کردن، از پس هر چالشی برمی‌آیی.
+      </small>
+
+    </div>
+
+  </section>
+
+
+  <!-- بدنه اصلی بازی -->
+  <main class="shell">
+
+    <header class="masthead">
+
+      <div class="brand-mark" aria-hidden="true">
+        <span>✦</span>
+      </div>
+
+      <div class="brand-copy">
+
+        <p class="overline">
+          بازی آموزشی ریاضی • پایهٔ اول دبستان
+        </p>
+
+        <h1>ماجراجوی کوچک ریاضی</h1>
+
+        <p class="tagline">
+          با دقت نگاه کن، فکر کن و خانه‌های خالی را کامل کن.
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- مشخصات دانش آموز -->
+    <section class="learner-bar" aria-label="مشخصات دانش‌آموز">
+
+      <label for="learnerName">نام دانش‌آموز</label>
+
+      <input
+        id="learnerName"
+        type="text"
+        maxlength="24"
+        autocomplete="off"
+        placeholder="نامت را بنویس"
+      >
+
+      <span id="greeting" aria-live="polite">
+        آماده‌ای؟
+      </span>
+
+    </section>
+
+
+    <!-- مراحل بازی -->
+    <nav class="stage-tabs" aria-label="انتخاب مرحله">
+
+      <button class="stage-tab is-active" type="button" data-stage="1">
+
+        <span class="tab-number">۱</span>
+
+        <span>الگوی شکل‌ها</span>
+
+      </button>
+
+      <button class="stage-tab" type="button" data-stage="2">
+
+        <span class="tab-number">۲</span>
+
+        <span>سودوکوی ۱ تا ۵</span>
+
+      </button>
+
+      <button class="stage-tab" type="button" data-stage="3">
+
+        <span class="tab-number">۳</span>
+
+        <span>سودوکوی ۱ تا ۹</span>
+
+      </button>
+
+    </nav>
+
+
+    <!-- محیط بازی -->
+    <section class="work-card">
+
+      <div class="work-heading">
+
+        <div>
+
+          <p class="stage-label" id="stageLabel">
+            مرحلهٔ اول
+          </p>
+
+          <h2 id="stageTitle">
+            الگوی شکل‌های هندسی
+          </h2>
+
+          <p class="instruction" id="instruction">
+            به ترتیب شکل‌ها نگاه کن و خانه‌های خالی را کامل کن.
+          </p>
+
+        </div>
+
+        <div class="completion" aria-live="polite">
+
+          <span class="completion-number" id="completionNumber">
+            ۰/۳
+          </span>
+
+          <span class="completion-caption">
+            پاسخ داده‌شده
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- راهنمای کودک -->
+      <aside class="guide-panel" aria-live="polite">
+
+        <div class="guide-avatar" aria-hidden="true">
+          🦉
+        </div>
+
+        <div>
+
+          <strong id="guideTitle">
+            جغد دانا می‌گوید:
+          </strong>
+
+          <p id="guideText">
+            با دقت نگاه کن و الگو را پیدا کن.
+          </p>
+
+        </div>
+
+      </aside>
+
+
+      <!-- نوار پیشرفت -->
+      <div class="overall-progress" aria-label="پیشرفت بازی">
+
+        <div class="progress-track">
+          <span id="overallProgressFill"></span>
+        </div>
+
+        <span id="overallProgressText">
+          ۰ از ۳ مرحله تکمیل شده
+        </span>
+
+        <span class="score-chip">
+          امتیاز:
+          <b id="scoreValue">۰</b>
+        </span>
+
+      </div>
+
+
+      <!-- جدول بازی -->
+      <div id="gameBoard" class="board-stage"></div>
+
+
+      <!-- پیام بازخورد -->
+      <div
+        class="status-message"
+        id="statusMessage"
+        role="status"
+        aria-live="polite"
+      >
+        برای شروع، یک خانهٔ خالی را انتخاب کن.
+      </div>
+
+
+      <!-- دکمه های اصلی -->
+      <div class="primary-actions">
+
+        <button id="checkButton" class="button button-check" type="button">
+          بررسی پاسخ‌ها
+        </button>
+
+        <button id="clearButton" class="button button-light" type="button">
+          پاک کردن پاسخ‌ها
+        </button>
+
+        <button id="hintButton" class="button button-hint" type="button">
+          راهنمایی
+        </button>
+
+      </div>
+
+
+      <!-- کنترل مراحل -->
+      <div class="stage-controls">
+
+        <button
+          id="reportButton"
+          class="button button-report"
+          type="button"
+          disabled
+        >
+          کارنامهٔ من
+        </button>
+
+        <button
+          id="previousButton"
+          class="button button-step"
+          type="button"
+        >
+          → مرحلهٔ قبل
+        </button>
+
+        <span id="stageCounter">
+          مرحلهٔ ۱ از ۳
+        </span>
+
+        <button
+          id="nextButton"
+          class="button button-step"
+          type="button"
+        >
+          مرحلهٔ بعد ←
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- مشخصات آموزگار -->
+    <footer class="credits">
+
+      <strong>آموزگار: مرضیه محمدی</strong>
+
+      <span>مدرسهٔ دخترانهٔ شریعتی</span>
+
+      <small>
+        محتوای آموزشی تعاملی ریاضی پایهٔ اول
+      </small>
+
+    </footer>
+
+  </main>
+
+
+  <!-- کارنامه نهایی -->
+  <section
+    class="report-screen"
+    id="reportScreen"
+    aria-hidden="true"
+  >
+
+    <article class="report-card">
+
+      <div class="report-medal" aria-hidden="true">
+        🏅
+      </div>
+
+      <p class="report-kicker">
+        کارنامهٔ پایان ماجراجویی
+      </p>
+
+      <h2>
+        آفرین
+        <span id="reportName">قهرمان کوچک</span>!
+      </h2>
+
+      <p class="report-intro">
+        هر سه چالش را به پایان رساندی.
+        این کارنامه، تلاش و پشتکار تو را ثبت می‌کند.
+      </p>
+
+      <div class="report-score">
+
+        <strong id="reportScore">۰</strong>
+
+        <span>امتیاز از ۳۰۰</span>
+
+      </div>
+
+      <div class="report-stages" id="reportStages"></div>
+
+      <p class="report-date" id="reportDate"></p>
+
+      <div class="report-credit">
+
+        طراحی آموزشی: آموزگار مرضیه محمدی
+
+        <br>
+
+        مدرسهٔ دخترانهٔ شریعتی
+
+      </div>
+
+      <div class="report-actions">
+
+        <button
+          id="printReportButton"
+          class="button button-check"
+          type="button"
+        >
+          چاپ کارنامه
+        </button>
+
+        <button
+          id="closeReportButton"
+          class="button button-light"
+          type="button"
+        >
+          بازگشت به بازی
+        </button>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- فشفشه -->
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+
+  <!-- پنجره تشویق -->
+  <div
+    class="celebration"
+    id="celebration"
+    aria-hidden="true"
+  >
+
+    <div class="celebration-card">
+
+      <div class="celebration-star">
+        ★
+      </div>
+
+      <h2 id="celebrationTitle">
+        آفرین!
+      </h2>
+
+      <p id="celebrationText">
+        این مرحله را با موفقیت به پایان رساندی.
+      </p>
+
+      <button
+        type="button"
+        id="celebrationClose"
+        class="button button-check"
+      >
+        ادامهٔ بازی
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- اتصال جاوااسکریپت -->
+  <script src="script.js"></script>
+
+</body>
+</html>
